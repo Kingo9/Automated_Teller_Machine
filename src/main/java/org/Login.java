@@ -1,16 +1,19 @@
 package org;
 
+import com.mysql.cj.protocol.Resultset;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.ResultSet;
 
 public class Login extends JFrame implements ActionListener {
 
 
-    JButton b1, b2, b3;
-    JTextField t1;
-    JPasswordField t2;
+    JButton login, clear, signup;
+    JTextField cardnumfield;
+    JPasswordField pinfield;
 
 
     public Login() {
@@ -37,41 +40,41 @@ public class Login extends JFrame implements ActionListener {
         Cardno.setBounds(150, 160, 150, 30);
         add(Cardno);
 
-        t1 = new JTextField();
-        t1.setBounds(300, 160, 220, 30);
-        t1.setFont(new Font("Arial",Font.BOLD,14));
-        add(t1);
+        cardnumfield = new JTextField();
+        cardnumfield.setBounds(300, 160, 220, 30);
+        cardnumfield.setFont(new Font("Arial",Font.BOLD,14));
+        add(cardnumfield);
 
         JLabel pass = new JLabel("Pin:");
         pass.setFont(new Font("Raleway", Font.BOLD, 26));
         pass.setBounds(150, 220, 150, 30);
         add(pass);
 
-        t2 = new JPasswordField();
-        t2.setBounds(300, 220, 220, 30);
-        t1.setFont(new Font("Arial",Font.BOLD,14));
-        add(t2);
+        pinfield = new JPasswordField();
+        pinfield.setBounds(300, 220, 220, 30);
+        pinfield.setFont(new Font("Arial",Font.BOLD,14));
+        add(pinfield);
 
-        b1 = new JButton("Login");
-        b1.setBackground(Color.BLACK);
-        b1.setForeground(Color.WHITE);
-        b1.setBounds(300, 280,100,30);
-        b1.addActionListener(this);
-        add(b1);
+        login = new JButton("Login");
+        login.setBackground(Color.BLACK);
+        login.setForeground(Color.WHITE);
+        login.setBounds(300, 280,100,30);
+        login.addActionListener(this);
+        add(login);
 
-         b2 = new JButton("Clear");
-        b2.setBackground(Color.BLACK);
-        b2.setForeground(Color.WHITE);
-        b2.setBounds(420, 280,100,30);
-        b2.addActionListener(this);
-        add(b2);
+        clear = new JButton("Clear");
+        clear.setBackground(Color.BLACK);
+        clear.setForeground(Color.WHITE);
+        clear.setBounds(420, 280,100,30);
+        clear.addActionListener(this);
+        add(clear);
 
-         b3 = new JButton("Sign Up");
-        b3.setBackground(Color.BLACK);
-        b3.setForeground(Color.WHITE);
-        b3.setBounds(300, 330,220,30);
-        b3.addActionListener(this);
-        add(b3);
+        signup = new JButton("Sign Up");
+        signup.setBackground(Color.BLACK);
+        signup.setForeground(Color.WHITE);
+        signup.setBounds(300, 330,220,30);
+        signup.addActionListener(this);
+        add(signup);
 
         setSize(800,480);
         setVisible(true);
@@ -80,18 +83,44 @@ public class Login extends JFrame implements ActionListener {
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) {
+    public void actionPerformed(ActionEvent ae) {
 
-        if (e.getSource() == b1) {
+        if (ae.getSource() == login) {
+
+            Connect c = new Connect();
+            String cardnum = cardnumfield.getText();
+            String pinnum = pinfield.getText();
+
+            String query = "select * from login where Card_Num = '"+cardnum+"' and Pin = '"+pinnum+"'";
+
+            try {
+
+                ResultSet rs = c.s.executeQuery(query);
+                if (rs.next()) {
+
+                    setVisible(false);
+                    new Transactions(pinnum).setVisible(true);
+                }
+                else {
+
+                    JOptionPane.showMessageDialog(null, "Entered data is incorrect");
+                }
+
+            }
+            catch (Exception e) {
+
+                System.out.println(e);
+
+            }
 
 
-        } else if (e.getSource() == b2) {
+        } else if (ae.getSource() == clear) {
 
-            t1.setText("");
-            t2.setText("");
+            cardnumfield.setText("");
+            pinfield.setText("");
 
 
-        } else if (e.getSource() == b3) {
+        } else if (ae.getSource() == signup) {
             setVisible(false);
            new SignUp().setVisible(true);
 

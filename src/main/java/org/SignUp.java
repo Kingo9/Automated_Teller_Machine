@@ -190,6 +190,9 @@ public class SignUp extends JFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent ae) {
+
+        if (ae.getSource() == next) {
+
         String formno = "" + random;
         String name = nametf.getText();
         String fname = fnametf.getText();
@@ -225,11 +228,18 @@ public class SignUp extends JFrame implements ActionListener {
                 Connect c = new Connect();
                 String query = "insert into SignUp values('" + formno + "','" + name + "','" + fname + "','" + dob + "','" + gender + "','" + marital + "','" + email + "','" + address + "','" + city + "','" + state + "','" + pincode + "')";
                 c.s.executeUpdate(query);
+
+                setVisible(false);
+                new SignUpTwo(formno).setVisible(true);
             }
         } catch (Exception e) {
 
             System.out.println(e);
         }
+
+
+        }
+
     }
 
         public static void main (String[]args){
