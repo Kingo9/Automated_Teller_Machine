@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Date;
+import java.sql.ResultSet;
 
 public class FastCash extends JFrame implements ActionListener {
 
@@ -69,7 +71,7 @@ public class FastCash extends JFrame implements ActionListener {
 
         setSize(900,900);
         setLocation(300,0);
-//        setUndecorated(true);
+        setUndecorated(true);
 
         setVisible(true);
 
@@ -79,12 +81,49 @@ public class FastCash extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent ae) {
 
-
+        Date date = new Date();
 
         if (ae.getSource() == back) {
 
             setVisible(false);
             new Transactions(pinnum).setVisible(true);
+        }
+        else {
+
+            String amount = ((JButton)ae.getSource()).getText().substring(4);
+            Connect c = new Connect();
+
+            try {
+
+                String query = "SELECT * FROM bank WHERE pin = '"+pinnum+"'";
+                ResultSet rs = c.s.executeQuery(query);
+                int balance = 0;
+                while (rs.next()) {
+                    String type = rs.getString("type_of_transac");
+                    int transAmount = Integer.parseInt(rs.getString("amount"));  // ✅ always fetch from "amount" column
+
+                    if (type.equalsIgnoreCase("Deposit")) {
+                        balance += transAmount;
+                    } else {
+                        balance -= transAmount;
+                    }
+
+                }
+
+                if (balance < Integer.parseInt(amount)) {
+
+                    JOptionPane.showMessageDialog(null,"Insufficient Balance");
+                }
+                else {
+
+                    String query1 = "insert into bank values('"+pinnum+"', '"+date+"', '"+amount+"', 'Withdraw')";
+                    c.s.executeUpdate(query1);
+                    JOptionPane.showMessageDialog(null, "Rs. " + amount + " Withdrawn successfully");
+                }
+
+            } catch (Exception e) {
+                System.out.println(e);
+            }
         }
 
     }

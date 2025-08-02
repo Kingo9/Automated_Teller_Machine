@@ -111,6 +111,19 @@ public class Transactions extends JFrame implements ActionListener {
 
         }
 
+        else if (ae.getSource() == pin_change) {
+
+            setVisible(false);
+            new PinChange(pinnum).setVisible(true);
+
+        }
+
+        else if (ae.getSource() == min_statement) {
+
+            new MiniStatement(pinnum).setVisible(true);
+
+        }
+
     }
 
     public static void main(String[] args) {
