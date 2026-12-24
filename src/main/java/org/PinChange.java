@@ -110,7 +110,7 @@ public class PinChange extends JFrame implements ActionListener {
                     Connect c = new Connect();
                     String query = "update bank set Pin = '"+pin2+"' where Pin = '"+pinnum+"'";
                     String query1 = "update login set Pin = '"+pin2+"' where Pin = '"+pinnum+"'";
-                    String query2 = "update signupthree set PinNumber = '"+pin2+"' where PinNumber = '"+pinnum+"'";
+                    String query2 = "update SignUpThree set PinNumber = '"+pin2+"' where PinNumber = '"+pinnum+"'";
 
                     c.s.executeUpdate(query);
                     c.s.executeUpdate(query1);
